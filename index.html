@@ -157,10 +157,23 @@ function swap(t){var m=document.getElementById('m'+t.dataset.i);m.style.opacity=
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 var buddy=document.getElementById('buddy'),bubble=document.getElementById('bubble'),bt;
+function speakWelcome(){
+ try{
+  if(!('speechSynthesis' in window))return;
+  window.speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance("Welcome to Cozy Small Home Finds! See today's finds!");
+  u.lang='en-US';u.pitch=1.1;u.rate=0.95;
+  var vs=window.speechSynthesis.getVoices()||[];
+  for(var i=0;i<vs.length;i++){if(vs[i].lang&&vs[i].lang.toLowerCase().indexOf('en')===0){u.voice=vs[i];break}}
+  window.speechSynthesis.speak(u);
+ }catch(e){}
+}
 buddy.addEventListener('click',function(){
  buddy.classList.remove('jump');void buddy.offsetWidth;buddy.classList.add('jump');
+ bubble.textContent='Welcome to Cozy Small Home Finds! 🏠';
  bubble.classList.add('show');clearTimeout(bt);
- bt=setTimeout(function(){bubble.classList.remove('show')},2600);
+ bt=setTimeout(function(){bubble.classList.remove('show')},3500);
+ speakWelcome();
  setTimeout(function(){document.getElementById('finds').scrollIntoView({behavior:'smooth'})},450);
 });
 setTimeout(function(){bubble.classList.add('show');setTimeout(function(){bubble.classList.remove('show')},3000)},2500);
